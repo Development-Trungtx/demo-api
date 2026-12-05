@@ -1,0 +1,26 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cross-namespace-pod-list
+  namespace: learning-client
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["list"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cross-namespace-pod-list-binding
+  namespace: learning-client
+
+subjects:
+  - kind: ServiceAccount
+    name: pod-reader
+    namespace: learning
+
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cross-namespace-pod-list
