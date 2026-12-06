@@ -1,0 +1,10 @@
+{{- if .Values.appConfig }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "demo-api-lab.fullname" . }}-config
+data:
+  {{- range $key, $value := .Values.appConfig }}
+    {{ $key }}: {{ $value | quote }}
+    {{- end }}
+  {{- end }}
